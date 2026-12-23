@@ -1,0 +1,22 @@
+page {
+  --ink: #1d2b2a;
+  --muted: #7c8a88;
+  --line: #e3e9e8;
+  --accent: #1f6f68;
+  --accent-soft: #d5ebe7;
+  --danger: #b3372f;
+  min-height: 100%;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 32rpx;
+  line-height: 1.6;
+}
+
+view,
+textarea {
+  box-sizing: border-box;
+}
+
+.pressed {
+  opacity: 0.6;
+}

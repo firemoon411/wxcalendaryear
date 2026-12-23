@@ -1,0 +1,9 @@
+{
+  "name": "wxcalendaryear",
+  "version": "0.1.0",
+  "private": true,
+  "description": "以年历为首页的微信日记小程序",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

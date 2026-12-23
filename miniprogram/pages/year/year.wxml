@@ -1,0 +1,33 @@
+<view class="header">
+  <view class="arrow" hover-class="pressed" aria-role="button" aria-label="上一年" bindtap="onPrevYear">
+    <view class="chevron chevron-left"></view>
+  </view>
+  <view class="title">
+    <view class="year">{{year}}</view>
+    <view class="count">{{writtenCount > 0 ? '写了 ' + writtenCount + ' 天' : '还没有日记'}}</view>
+  </view>
+  <view class="arrow" hover-class="pressed" aria-role="button" aria-label="下一年" bindtap="onNextYear">
+    <view class="chevron chevron-right"></view>
+  </view>
+</view>
+
+<view class="months">
+  <view class="month" id="month-{{month.month}}" wx:for="{{months}}" wx:for-item="month" wx:key="month" bindtap="onTapDay">
+    <view class="month-name">{{month.month}}月</view>
+    <view class="days">
+      <view wx:for="{{month.blanks}}" wx:key="*this"></view>
+      <view
+        class="day {{written[item.key] ? 'day-written' : ''}} {{item.key === today ? 'day-today' : ''}}"
+        wx:for="{{month.days}}"
+        wx:key="key"
+        data-date="{{item.key}}"
+      >{{item.day}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="footer">
+  <view class="write" hover-class="pressed" aria-role="button" bindtap="onTapToday">
+    {{written[today] ? '看今天的日记' : '写今天的日记'}}
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/year/year", "pages/day/day"],
+  "window": {
+    "navigationBarTitleText": "日记",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#ffffff"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,4 @@
+{
+  "desc": "日记是私人内容，不允许微信索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

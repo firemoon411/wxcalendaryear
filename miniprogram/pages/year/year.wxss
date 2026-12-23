@@ -1,0 +1,111 @@
+.header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 24rpx 16rpx;
+  background: #ffffff;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+}
+
+.chevron {
+  width: 20rpx;
+  height: 20rpx;
+  border: solid var(--ink);
+  border-width: 4rpx 4rpx 0 0;
+}
+
+.chevron-left {
+  transform: rotate(-135deg);
+}
+
+.chevron-right {
+  transform: rotate(45deg);
+}
+
+.title {
+  text-align: center;
+}
+
+.year {
+  font-size: 64rpx;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.count {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40rpx 36rpx;
+  padding: 16rpx 24rpx calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.month-name {
+  padding-left: 10rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4rpx;
+  margin-top: 8rpx;
+}
+
+.day {
+  height: 52rpx;
+  margin: 0 2rpx;
+  border: 3rpx solid transparent;
+  border-radius: 14rpx;
+  color: var(--ink);
+  font-size: 22rpx;
+  line-height: 46rpx;
+  text-align: center;
+}
+
+.day-written {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.day-today {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+.footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--line);
+  background: #ffffff;
+}
+
+.write {
+  height: 92rpx;
+  border-radius: 20rpx;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 92rpx;
+  text-align: center;
+}
