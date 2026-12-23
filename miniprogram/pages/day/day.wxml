@@ -1,0 +1,57 @@
+<view class="header">
+  <view class="heading">
+    <view class="date">{{title.date}}</view>
+    <view class="sub">{{title.year}} {{title.weekday}}</view>
+  </view>
+  <view class="switch" wx:if="{{!dirty}}">
+    <view class="switch-item" hover-class="pressed" aria-role="button" bindtap="onPrevDay">前一天</view>
+    <view class="switch-item" hover-class="pressed" aria-role="button" bindtap="onNextDay">后一天</view>
+  </view>
+</view>
+
+<block wx:if="{{editing}}">
+  <textarea
+    class="input"
+    value="{{text}}"
+    maxlength="{{maxLength}}"
+    placeholder="这一天发生了什么？"
+    placeholder-class="placeholder"
+    auto-height
+    disable-default-padding
+    cursor-spacing="140"
+    bindinput="onInput"
+  />
+</block>
+<view class="text" wx:elif="{{text}}"><text user-select>{{text}}</text></view>
+
+<view class="grid">
+  <view class="cell" wx:for="{{media}}" wx:key="id">
+    <view class="thumb" data-index="{{index}}" bindtap="onPreview">
+      <image class="image" wx:if="{{item.type === 'image' || item.poster}}" src="{{item.type === 'image' ? item.src : item.poster}}" mode="aspectFill" />
+      <view class="badge" wx:if="{{item.type === 'video'}}"><view class="play"></view>{{item.durationText}}</view>
+    </view>
+    <view class="remove" wx:if="{{editing}}" data-index="{{index}}" aria-role="button" aria-label="移除" catchtap="onRemoveMedia">×</view>
+  </view>
+  <view class="cell" wx:if="{{editing}}">
+    <view class="add" hover-class="pressed" aria-role="button" bindtap="onAddMedia">
+      <view class="plus">+</view>
+      <view>图片 / 视频</view>
+    </view>
+  </view>
+</view>
+
+<view class="note" wx:if="{{editing}}">
+  <view>图片和视频已用空间：{{usage}}</view>
+  <view>日记只存在这台手机上，删除小程序或换手机后无法找回。</view>
+</view>
+
+<view class="footer">
+  <block wx:if="{{editing}}">
+    <view class="button" wx:if="{{exists}}" hover-class="pressed" aria-role="button" bindtap="onCancel">取消</view>
+    <view class="button button-primary" hover-class="pressed" aria-role="button" bindtap="onSave">保存</view>
+  </block>
+  <block wx:else>
+    <view class="button button-danger" hover-class="pressed" aria-role="button" bindtap="onDelete">删除</view>
+    <view class="button button-primary" hover-class="pressed" aria-role="button" bindtap="onEdit">编辑</view>
+  </block>
+</view>
